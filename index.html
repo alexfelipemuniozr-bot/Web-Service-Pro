@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEB SERVICE PRO | Tecnología y Soluciones Web</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0099FF',
+                        secondary: '#0066CC',
+                        dark: '#000000',
+                        darkGray: '#0A0A0F',
+                        midGray: '#12121F',
+                        light: '#FFFFFF',
+                        textLight: '#E6F0FF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Montserrat', 'system-ui', 'sans-serif'],
+                        tech: ['Montserrat', 'Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .scroll-smooth { scroll-behavior: smooth; }
+            .text-shadow-blue { text-shadow: 0 0 6px rgba(0, 153, 255, 0.4), 0 0 12px rgba(0, 153, 255, 0.2); }
+            .border-glow { box-shadow: 0 0 10px rgba(0, 153, 255, 0.2), inset 0 0 6px rgba(0, 153, 255, 0.08); }
+            .bg-gradient-tech { background: linear-gradient(180deg, #000000 0%, #05051A 100%); }
+            .bg-card { background: rgba(18, 18, 31, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(0, 153, 255, 0.15); }
+            .btn-whatsapp { width: 55px; height: 55px; line-height: 55px; }
+            .section-spacing { padding-top: 5rem; padding-bottom: 5rem; }
+            .section-spacing-sm { padding-top: 3rem; padding-bottom: 3rem; }
+            .nav-item { @apply px-3 py-2 text-[13px] md:text-sm font-medium tracking-wide hover:text-primary transition-colors duration-200; }
+            .nav-item-mobile { @apply block w-full px-4 py-3 text-base font-medium text-white/90 hover:text-primary hover:bg-white/5 transition-colors border-b border-white/5; }
+            .titulo-seccion { @apply text-[clamp(1.5rem,4vw,2.5rem)] font-tech font-bold text-center mb-4 text-light; }
+            .subtitulo-seccion { @apply text-textLight/70 text-center max-w-2xl mx-auto mb-10 font-normal text-sm md:text-base; }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans bg-dark text-textLight scroll-smooth bg-gradient-tech relative overflow-x-hidden">
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/573124243201?text=Hola,%20me%20interesan%20sus%20servicios%20tecnológicos%20y%20quiero%20más%20información" target="_blank" class="btn-whatsapp fixed bottom-5 right-5 z-50 bg-green-500 hover:bg-green-600 text-white rounded-full text-center text-lg shadow-lg hover:shadow-green-500/30 transition-all transform hover:scale-105 flex items-center justify-center">
+        <i class="fa fa-whatsapp"></i>
+    </a>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN MEJORADA -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-dark/70 backdrop-blur-md border-b border-white/5">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <img src="https://r.mtdv.me/i/webserviceprologo" alt="Logo Web Service Pro" class="w-10 h-10 md:w-11 md:h-11 object-contain">
+                <h1 class="text-[18px] md:text-[22px] font-tech font-bold text-white tracking-wider m-0">WEB SERVICE PRO</h1>
+            </div>
+
+            <!-- Botón hamburguesa (solo móvil) -->
+            <button id="menu-toggle" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fa fa-bars"></i>
+            </button>
+
+            <!-- Menú de escritorio -->
+            <nav class="hidden md:flex flex-wrap justify-center items-center gap-1 lg:gap-0">
+                <a href="#inicio" class="nav-item text-white/90 hover:text-white">INICIO</a>
+                <a href="#beneficios" class="nav-item text-white/90 hover:text-white">BENEFICIOS</a>
+                <a href="#proceso" class="nav-item text-white/90 hover:text-white">PROCESO</a>
+                <a href="#planes" class="nav-item text-white/90 hover:text-white">PLANES</a>
+                <a href="#portafolio" class="nav-item text-white/90 hover:text-white">PORTAFOLIO</a>
+                <a href="#testimonios" class="nav-item text-white/90 hover:text-white">TESTIMONIOS</a>
+                <a href="#contacto" class="nav-item text-white/90 hover:text-white">CONTACTO</a>
+            </nav>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <div id="mobile-menu" class="md:hidden h-0 overflow-hidden transition-all duration-300 ease-in-out bg-dark/95 backdrop-blur-lg border-t border-white/5">
+            <nav class="flex flex-col">
+                <a href="#inicio" class="nav-item-mobile">INICIO</a>
+                <a href="#beneficios" class="nav-item-mobile">BENEFICIOS</a>
+                <a href="#proceso" class="nav-item-mobile">PROCESO</a>
+                <a href="#planes" class="nav-item-mobile">PLANES</a>
+                <a href="#portafolio" class="nav-item-mobile">PORTAFOLIO</a>
+                <a href="#testimonios" class="nav-item-mobile">TESTIMONIOS</a>
+                <a href="#contacto" class="nav-item-mobile">CONTACTO</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SECCIÓN PRINCIPAL -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 md:pt-24">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=90" alt="Tecnología global" class="w-full h-full object-cover object-center scale-105">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark/80 via-dark/70 to-dark/85"></div>
+        </div>
+        <div class="container mx-auto px-5 relative z-10 text-center">
+            <div class="max-w-4xl mx-auto">
+                <p class="text-primary/90 font-tech font-medium text-xs md:text-sm mb-4 tracking-[0.2em] uppercase">Innovación y Estrategia Digital</p>
+                <h2 class="text-[clamp(2rem,6vw,4rem)] font-tech font-bold leading-[1.15] m-0 mb-5 text-white">
+                    SOLUCIONES TECNOLÓGICAS<br>
+                    <span class="text-primary text-shadow-blue">DE ÚLTIMA GENERACIÓN</span>
+                </h2>
+                <p class="text-[clamp(1rem,2.5vw,1.15rem)] text-textLight/95 mb-8 max-w-2xl mx-auto font-normal leading-relaxed">
+                    Creamos páginas web, sistemas y herramientas digitales <strong>adaptadas a tu negocio</strong>. Te ayudamos a <strong>atraer más clientes, vender más y destacar en internet</strong>, con tecnología segura, rápida y diseño profesional.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#contacto" class="bg-primary hover:bg-primary/90 text-white font-tech font-semibold w-full sm:w-auto px-8 sm:px-10 py-3 rounded-sm transition-all shadow-lg hover:shadow-primary/30 border border-primary tracking-wider text-sm">
+                        COTIZAR PROYECTO
+                    </a>
+                    <a href="#portafolio" class="bg-transparent hover:bg-white/5 text-white w-full sm:w-auto border border-white/70 hover:border-primary px-8 sm:px-10 py-3 rounded-sm font-tech font-semibold transition-all tracking-wider text-sm">
+                        VER PORTAFOLIO
+                    </a>
+                </div>
+                <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+                    <i class="fa fa-chevron-down text-white/60 text-base"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN BENEFICIOS -->
+    <section id="beneficios" class="section-spacing-sm bg-darkGray/50">
+        <div class="container mx-auto px-4">
+            <h3 class="titulo-seccion">¿Por qué elegirnos?</h3>
+            <p class="subtitulo-seccion">Ventajas de trabajar con nosotros y cómo ayudamos a crecer tu negocio.</p>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-card p-5 rounded-sm hover:border-primary/50 transition-all hover:translate-y-[-3px] duration-300">
+                    <div class="w-14 h-14 bg-primary/10 text-primary rounded-sm flex items-center justify-center mx-auto mb-4 text-xl border border-primary/30">
+                        <i class="fa fa-mobile-phone"></i>
+                    </div>
+                    <h4 class="font-tech font-semibold text-base mb-2 text-center text-light">100% Adaptativo</h4>
+                    <p class="text-textLight/70 text-center leading-relaxed">Tu sitio se verá perfecto en celular, tablet y computadora, sin errores ni distorsiones.</p>
+                </div>
+                <div class="bg-card p-5 rounded-sm hover:border-primary/50 transition-all hover:translate-y-[-3px] duration-300">
+                    <div class="w-14 h-14 bg-primary/10 text-primary rounded-sm flex items-center justify-center mx-auto mb-4 text-xl border border-primary/30">
+                        <i class="fa fa-line-chart"></i>
+                    </div>
+                    <h4 class="font-tech font-semibold text-base mb-2 text-center text-light">Más Visibilidad</h4>
+                    <p class="text-textLight/70 text-center leading-relaxed">Optimizamos tu sitio para que aparezcas primero en Google y tus clientes te encuentren fácilmente.</p>
+                </div>
+                <div class="bg-card p-5 rounded-sm hover:border-primary/50 transition-all hover:translate-y-[-3px] duration-300">
+                    <div class="w-14 h-14 bg-primary/10 text-primary rounded-sm flex items-center justify-center mx-auto mb-4 text-xl border border-primary/30">
+                        <i class="fa fa-shield"></i>
+                    </div>
+                    <h4 class="font-tech font-semibold text-base mb-2 text-center text-light">Seguridad y Velocidad</h4>
+                    <p class="text-textLight/70 text-center leading-relaxed">Protegemos tu información y garantizamos que tu página cargue en menos de 3 segundos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PROCESO DE TRABAJO -->
+    <section id="proceso" class="section-spacing-sm bg-midGray/30">
+        <div class="container mx-auto px-4">
+            <h3 class="titulo-seccion">Nuestro Proceso</h3>
+            <p class="subtitulo-seccion">Metodología clara y sencilla para que sepas en qué etapa estamos en todo momento.</p>
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold text-lg">1</div>
+                    <h5 class="font-semibold mb-1">Asesoría</h5>
+                    <p class="text-textLight/70 text-sm">Entendemos tu idea, objetivos y necesidades específicas.</p>
+                </div>
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold text-lg">2</div>
+                    <h5 class="font-semibold mb-1">Diseño</h5>
+                    <p class="text-textLight/70 text-sm">Creamos la estructura visual y la aprobamos contigo antes de programar.</p>
+                </div>
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold text-lg">3</div>
+                    <h5 class="font-semibold mb-1">Desarrollo</h5>
+                    <p class="text-textLight/70 text-sm">Programamos con tecnología moderna, segura y optimizada.</p>
+                </div>
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold text-lg">4</div>
+                    <h5 class="font-semibold mb-1">Entrega</h5>
+                    <p class="text-textLight/70 text-sm">Publicamos tu proyecto y te enseñamos cómo usarlo y actualizarlo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PLANES Y PRECIOS -->
+    <section id="planes" class="section-spacing-sm bg-darkGray/50">
+        <div class="container mx-auto px-4">
+            <h3 class="titulo-seccion">Planes y Precios</h3>
+            <p class="subtitulo-seccion">Elige la solución que mejor se adapte al tamaño y necesidades de tu negocio.</p>
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Plan Básico -->
+                <div class="bg-card rounded-sm overflow-hidden transition-all hover:shadow-primary/10 hover:shadow-2xl">
+                    <div class="p-5 bg-dark/80 border-b border-primary/20">
+                        <h4 class="text-center font-tech font-bold text-xl text-primary">BÁSICO</h4>
+                        <p class="text-center text-textLight/60 mt-1 text-sm">Ideal para empezar</p>
+                        <div class="text-center mt-3">
+                            <span class="text-3xl font-tech font-bold text-light">$150.000</span>
+                            <span class="text-textLight/40 text-sm"> COP</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Página principal completa</span></li>
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Información de servicios</span></li>
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Botón WhatsApp directo</span></li>
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Ubicación en mapas</span></li>
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Diseño adaptativo</span></li>
+                        </ul>
+                        <a href="#contacto" class="block w-full text-center bg-primary/90 hover:bg-primary text-white py-2 rounded-sm transition-all">Seleccionar</a>
+                    </div>
+                </div>
+                <!-- Plan Profesional -->
+                <div class="bg-card rounded-sm overflow-hidden transform md:scale-105 border-2 border-primary shadow-primary/20 shadow-2xl relative z-10 my-6 md:my-0">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 bg-primary text-white px-3 py-1 rounded-b-sm text-xs font-semibold">MÁS POPULAR</div>
+                    <div class="p-5 bg-dark/80 border-b border-primary">
+                        <h4 class="text-center font-tech font-bold text-xl text-primary">PROFESIONAL</h4>
+                        <p class="text-center text-textLight/60 mt-1 text-sm">Mayor alcance</p>
+                        <div class="text-center mt-3">
+                            <span class="text-3xl font-tech font-bold text-light">$350.000</span>
+                            <span class="text-textLight/40 text-sm"> COP</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Todo lo del plan básico</span></li>
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Hasta 5 secciones internas</span></li>
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Galería de imágenes</span></li>
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Formulario de contacto</span></li>
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Optimización SEO</span></li>
+                        </ul>
+                        <a href="#contacto" class="block w-full text-center bg-primary hover:bg-primary/90 text-white py-2 rounded-sm transition-all">Seleccionar</a>
+                    </div>
+                </div>
+                <!-- Plan Premium -->
+                <div class="bg-card rounded-sm overflow-hidden transition-all hover:shadow-primary/10 hover:shadow-2xl">
+                    <div class="p-5 bg-dark/80 border-b border-primary/20">
+                        <h4 class="text-center font-tech font-bold text-xl text-primary">PREMIUM</h4>
+                        <p class="text-center text-textLight/60 mt-1 text-sm">Solución corporativa</p>
+                        <div class="text-center mt-3">
+                            <span class="text-3xl font-tech font-bold text-light">$700.000</span>
+                            <span class="text-textLight/40 text-sm"> COP</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Todo lo del plan profesional</span></li>
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Diseño exclusivo</span></li>
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Catálogo de productos</span></li>
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Panel de estadísticas</span></li>
+                            <li class="flex items-start gap-2"><i class="fa fa-check text-primary mt-1"></i><span class="text-sm">Soporte 3 meses</span></li>
+                        </ul>
+                        <a href="#contacto" class="block w-full text-center bg-primary/90 hover:bg-primary text-white py-2 rounded-sm transition-all">Seleccionar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PORTAFOLIO -->
+    <section id="portafolio" class="section-spacing-sm bg-midGray/30">
+        <div class="container mx-auto px-4">
+            <h3 class="titulo-seccion">Nuestros Trabajos</h3>
+            <p class="subtitulo-seccion">Proyectos desarrollados con éxito para clientes de diferentes sectores.</p>
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="bg-card rounded-sm overflow-hidden shadow-lg hover:shadow-primary/20 transition-all hover:scale-105">
+                    <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Barbería" class="w-full h-48 object-cover">
+                    <div class="p-3 bg-dark/60">
+                        <h5 class="font-tech font-semibold text-primary">BARBERÍA PRO</h5>
+                        <p class="text-textLight/70 text-xs">Reservas y galería dinámica</p>
+                    </div>
+                </div>
+                <div class="bg-card rounded-sm overflow-hidden shadow-lg hover:shadow-primary/20 transition-all hover:scale-105">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37553?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Clínica" class="w-full h-48 object-cover">
+                    <div class="p-3 bg-dark/60">
+                        <h5 class="font-tech font-semibold text-primary">ODONTOLOGÍA AVANZADA</h5>
+                        <p class="text-textLight/70 text-xs">Información médica y contacto seguro</p>
+                    </div>
+                </div>
+                <div class="bg-card rounded-sm overflow-hidden shadow-lg hover:shadow-primary/20 transition-all hover:scale-105">
+                    <img src="https://images.unsplash.com/photo-1560869911-4914f34c4bf3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Peluquería" class="w-full h-48 object-cover">
+                    <div class="p-3 bg-dark/60">
+                        <h5 class="font-tech font-semibold text-primary">PELUQUERÍA FUTURA</h5>
+                        <p class="text-textLight/70 text-xs">Diseño visual impactante y citas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN TESTIMONIOS -->
+    <section id="testimonios" class="section-spacing-sm bg-darkGray/50">
+        <div class="container mx-auto px-4">
+            <h3 class="titulo-seccion">Lo que dicen nuestros clientes</h3>
+            <p class="subtitulo-seccion">Experiencias reales de quienes ya confiaron en nosotros.</p>
+            <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                <div class="bg-card p-5 rounded-sm border-glow">
+                    <div class="text-primary text-2xl mb-2"><i class="fa fa-quote-left"></i></div>
+                    <p class="text-textLight/80 italic mb-4">"Me entregaron mi página en tiempo récord, quedó mucho mejor de lo que imaginaba. Mis clientes me escriben mucho más por WhatsApp ahora."</p>
+                    <div class="font-semibold text-white">— Carlos Méndez</div>
+                    <div class="text-xs text-textLight/60">Dueño de tienda comercial</div>
+                </div>
+                <div class="bg-card p-5 rounded-sm border-glow">
+                    <div class="text-primary text-2xl mb-2"><i class="fa fa-quote-left"></i></div>
+                    <p class="text-textLight/80 italic mb-4">"Excelente atención, siempre me explicaron todo claro y me ayudaron a entender cómo funciona mi sitio. 100% recomendados."</p>
+                    <div class="font-semibold text-white">— Ana Torres</div>
+                    <div class="text-xs text-textLight/60">Gerente de servicios</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO CON FORMULARIO CONFIGURADO CON TU ENLACE -->
+    <section id="contacto" class="section-spacing-sm bg-dark/70 relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1537432557868-8d2970709229?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Fondo tecnología" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <h3 class="titulo-seccion">Conversemos de tu proyecto</h3>
+            <p class="subtitulo-seccion">Escríbenos, te asesoramos sin compromiso y te damos la mejor solución para tu negocio.</p>
+            <div class="max-w-3xl mx-auto bg-card rounded-sm shadow-2xl p-6 border-glow">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-tech font-semibold text-lg mb-4 text-primary">Datos de contacto</h4>
+                        <p class="text-textLight/80 mb-6">Estamos aquí para ayudarte a crecer con tecnología de calidad.</p>
+                        <div class="space-y-4">
+                            <a href="https://wa.me/573124243201?text=Hola,%20me%20interesan%20sus%20servicios%20tecnológicos%20y%20quiero%20más%20información" target="_blank" class="flex items-center gap-3 p-3 bg-dark/60 text-primary rounded-sm hover:bg-primary/10 transition-colors border border-primary/20">
+                                <i class="fa fa-whatsapp text-2xl"></i>
+                                <div>
+                                    <p class="font-medium text-sm">WhatsApp</p>
+                                    <p class="text-xs text-textLight/60">+57 312 424 3201</p>
+                                </div>
+                            </a>
+                            <div class="flex items-center gap-3 p-3 bg-dark/60 text-primary rounded-sm border border-primary/20">
+                                <i class="fa fa-envelope text-2xl"></i>
+                                <div>
+                                    <p class="font-medium text-sm">Correo</p>
+                                    <p class="text-xs text-textLight/60">info@webservicepro.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-dark/60 text-primary rounded-sm border border-primary/20">
+                                <i class="fa fa-map-marker text-2xl"></i>
+                                <div>
+                                    <p class="font-medium text-sm">Ubicación</p>
+                                    <p class="text-xs text-textLight/60">Madrid, Cundinamarca</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <!-- FORMULARIO CON TU ENLACE DE FORMSPREE https://formspree.io/f/xpqgaejg -->
+                        <form action="https://formspree.io/f/xpqgaejg" method="POST" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-medium text-textLight mb-1">NOMBRE O EMPRESA *</label>
+                                <input type="text" name="nombre" class="w-full px-3 py-2 bg-dark/80 border border-primary/30 rounded-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all text-white" placeholder="Tu nombre completo" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-textLight mb-1">TELÉFONO / WHATSAPP *</label>
+                                <input type="tel" name="telefono" class="w-full px-3 py-2 bg-dark/80 border border-primary/30 rounded-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all text-white" placeholder="Tu número de contacto" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-textLight mb-1">CORREO ELECTRÓNICO</label>
+                                <input type="email" name="correo" class="w-full px-3 py-2 bg-dark/80 border border-primary/30 rounded-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all text-white" placeholder="Tu correo (opcional)">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-textLight mb-1">MENSAJE / PROYECTO *</label>
+                                <textarea name="mensaje" rows="3" class="w-full px-3 py-2 bg-dark/80 border border-primary/30 rounded-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all text-white" placeholder="Cuéntanos qué necesitas, ideas, presupuesto o dudas..." required></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 rounded-sm transition-all shadow-lg">
+                                ENVIAR SOLICITUD
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA MEJORADO -->
+    <footer class="bg-dark text-primary py-8 border-t border-primary/20">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div class="text-center md:text-left">
+                    <h4 class="text-lg font-tech font-bold mb-3 text-shadow-blue">WEB SERVICE PRO</h4>
+                    <p class="text-textLight/60 text-sm">Soluciones tecnológicas de última generación para tu negocio.</p>
+                </div>
+                <div class="text-center">
+                    <h5 class="font-semibold mb-3">Enlaces rápidos</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#inicio" class="text-textLight/70 hover:text-primary transition-colors">Inicio</a></li>
+                        <li><a href="#planes" class="text-textLight/70 hover:text-primary transition-colors">Planes</a></li>
+                        <li><a href="#portafolio" class="text-textLight/70 hover:text-primary transition-colors">Portafolio</a></li>
+                        <li><a href="#contacto" class="text-textLight/70 hover:text-primary transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="text-center md:text-right">
+                    <h5 class="font-semibold mb-3">Síguenos</h5>
+                    <div class="flex justify-center md:justify-end gap-4 text-2xl">
+                        <a href="#" class="text-textLight/70 hover:text-primary transition-colors"><i class="fa fa-facebook"></i></a>
+                        <a href="#" class="text-textLight/70 hover:text-primary transition-colors"><i class="fa fa-instagram"></i></a>
+                        <a href="#" class="text-textLight/70 hover:text-primary transition-colors"><i class="fa fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center pt-4 border-t border-white/5 text-textLight/50 text-xs">
+                © 2026 WEB SERVICE PRO - Todos los derechos reservados | Madrid, Cundinamarca
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script para abrir/cerrar el menú móvil -->
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let menuOpen = false;
+
+        menuToggle.addEventListener('click', () => {
+            if (!menuOpen) {
+                mobileMenu.style.height = mobileMenu.scrollHeight + 'px';
+                menuToggle.innerHTML = '<i class="fa fa-times"></i>';
+            } else {
+                mobileMenu.style.height = '0px';
+                menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+            }
+            menuOpen = !menuOpen;
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        const navLinks = mobileMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.style.height = '0px';
+                menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+                menuOpen = false;
+            });
+        });
+    </script>
+
+</body>
+</html>
